@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Equipment Rental Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Fitness Equipment Rental Management</h1>
+    <p>Manage your fitness equipment inventory</p>
+</header>
+
+<div class="container">
+
+    <h2 id="formTitle">Add Fitness Equipment</h2>
+
+    <form id="equipmentForm">
+
+        <input type="hidden" id="equipmentId">
+
+        <input type="text" id="equipmentName"
+               placeholder="Equipment Name" required>
+
+        <input type="text" id="equipmentCategory"
+               placeholder="Equipment Category" required>
+
+        <input type="text" id="brand"
+               placeholder="Brand" required>
+
+        <input type="text" id="equipmentCode"
+               placeholder="Equipment Code" required>
+
+        <input type="number" id="rentalPricePerDay"
+               placeholder="Rental Price Per Day" min="0" step="0.01" required>
+
+        <input type="number" id="availableQuantity"
+               placeholder="Available Quantity" min="0" required>
+
+        <input type="text" id="equipmentCondition"
+               placeholder="Equipment Condition" required>
+
+        <select id="availabilityStatus" required>
+            <option value="true">Available</option>
+            <option value="false">Not Available</option>
+        </select>
+
+        <button type="submit" id="submitBtn">Add Equipment</button>
+        <button type="button" onclick="resetForm()" class="cancel">
+            Clear
+        </button>
+
+    </form>
+
+    <h2>Equipment List</h2>
+
+    <div class="search">
+        <input type="number" id="searchId"
+               placeholder="Enter Equipment ID">
+        <button onclick="searchEquipment()">Search</button>
+        <button onclick="loadEquipment()">Show All</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Code</th>
+                    <th>Price/Day</th>
+                    <th>Quantity</th>
+                    <th>Condition</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="equipmentTable">
+            </tbody>
+        </table>
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
